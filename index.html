@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Day</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #002b5c, #003f7f, #0055a4);
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 700px;
+        padding: 40px;
+        border-radius: 25px;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 1.5s ease-out;
+        box-shadow: 0 0 35px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #d6eaff;
+        text-shadow: 0 0 15px #74b6ff;
+    }
+
+    p {
+        font-size: 1.2rem;
+        margin-top: 20px;
+        line-height: 1.7;
+        opacity: 0.9;
+    }
+
+    .next-btn {
+        margin-top: 30px;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #66b3ff, #9cd3ff);
+        color: #002b5c;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(100,170,255,0.4);
+        transition: 0.3s;
+    }
+
+    .next-btn:hover {
+        transform: scale(1.1);
+        background: linear-gradient(90deg, #8cc9ff, #c7e4ff);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✨ Today Is a Very Special Day ✨</h1>
+    <p>
+        A day filled with joy, laughter, happiness, and beautiful memories.  
+        A day dedicated to someone who brings light, warmth, and positivity  
+        to everyone around her.  
+        Today… is all about celebrating *you*.  
+        A day that deserves love, smiles, and magic.
+    </p>
+
+    <button class="next-btn" onclick="window.location.href='cake.html'">Next →</button>
+</div>
+
+</body>
+</html>

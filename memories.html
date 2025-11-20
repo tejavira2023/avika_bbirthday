@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Beautiful Memories — Avika</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #001f44, #00346d, #004c99);
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+        padding: 20px;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        color: #d9ebff;
+        text-shadow: 0 0 20px #7bbdff;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        color: #9cd3ff;
+        opacity: 0.9;
+    }
+
+    .gallery-container {
+        display: flex;
+        gap: 24px;
+        padding: 20px 0;
+        overflow: hidden;
+        animation: fadeIn 1.2s ease-out;
+        position: relative;
+        width: 100%;
+    }
+
+    .gallery-wrapper {
+        display: flex;
+        gap: 24px;
+        animation: scroll-left-to-right 20s linear infinite;
+        will-change: transform;
+    }
+
+    @keyframes scroll-left-to-right {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    .gallery-wrapper:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .photo-card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        min-width: 400px;
+        height: 500px;
+        flex-shrink: 0;
+    }
+
+    .photo-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 50px rgba(123,189,255,0.3);
+    }
+
+    .photo-card:nth-child(1) { animation-delay: 0.1s; }
+    .photo-card:nth-child(2) { animation-delay: 0.2s; }
+    .photo-card:nth-child(3) { animation-delay: 0.3s; }
+    .photo-card:nth-child(4) { animation-delay: 0.4s; }
+    .photo-card:nth-child(5) { animation-delay: 0.5s; }
+
+    .photo-wrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .photo-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .upload-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #9cd3ff;
+        font-size: 1rem;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+        opacity: 0.6;
+    }
+
+    .photo-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,20,40,0.9), transparent);
+        padding: 20px;
+        color: #d9ebff;
+        font-weight: 500;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .controls {
+        text-align: center;
+        margin-top: 40px;
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 28px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(90deg, #66b3ff, #9cd3ff);
+        color: #002b5c;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 0 20px rgba(100,170,255,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 25px rgba(100,170,255,0.5);
+    }
+
+    .btn-next {
+        background: linear-gradient(135deg, #4a90e2, #5ca3e8);
+        color: #ffffff;
+        font-weight: 600;
+        padding: 14px 32px;
+        font-size: 1.1rem;
+    }
+
+    .footer-text {
+        text-align: center;
+        margin-top: 50px;
+        color: #d9ebff;
+        font-size: 1.1rem;
+        text-shadow: 0 0 12px #7bbdff;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    /* Modal for fullscreen view */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.95);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 0 50px rgba(123,189,255,0.5);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 3rem;
+        color: #fff;
+        cursor: pointer;
+        z-index: 1001;
+        text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 2rem; }
+        .subtitle { font-size: 1rem; }
+        .photo-card { min-width: 300px; height: 400px; }
+    }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>✨ Our Beautiful Memories ✨</h1>
+    <p class="subtitle">Celebrating precious moments with Avika</p>
+</div>
+
+<div class="gallery-container">
+    <div class="gallery-wrapper">
+        <div class="photo-card" onclick="showModal('photo1.jpg')">
+            <div class="photo-wrapper" id="preview1">
+                <!-- Replace photo1.jpg with your actual image path -->
+                <img src="avika.jpg" alt="Memory 1">
+            </div>
+            <div class="photo-label">Memory #1</div>
+        </div>
+
+        <div class="photo-card" onclick="showModal('photo2.jpg')">
+            <div class="photo-wrapper" id="preview2">
+                <!-- Replace photo2.jpg with your actual image path -->
+                <img src="WhatsApp Image 2025-11-18 at 18.54.04_2198d4e2.jpg" alt="Memory 2">
+            </div>
+            <div class="photo-label">Memory #2</div>
+        </div>
+
+        <div class="photo-card" onclick="showModal('photo3.jpg')">
+            <div class="photo-wrapper" id="preview3">
+                <!-- Replace photo3.jpg with your actual image path -->
+                <img src="WhatsApp Image 2025-11-18 at 18.54.04_283dd561.jpg" alt="Memory 3">
+            </div>
+            <div class="photo-label">Memory #3</div>
+        </div>
+
+        <div class="photo-card" onclick="showModal('photo4.jpg')">
+            <div class="photo-wrapper" id="preview4">
+                <!-- Replace photo4.jpg with your actual image path -->
+                <img src="pooko.jpg" alt="Memory 4">
+            </div>
+            <div class="photo-label">Memory #4</div>
+        </div>
+
+        <div class="photo-card" onclick="showModal('photo5.jpg')">
+            <div class="photo-wrapper" id="preview5">
+                <!-- Replace photo5.jpg with your actual image path -->
+                <img src="WhatsApp Image 2025-11-18 at 18.54.02_11083e89.jpg" alt="Memory 5">
+            </div>
+            <div class="photo-label">Memory #5</div>
+        </div>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="btn btn-next" onclick="location.href='video.html'">Next →</button>
+</div>
+
+<div class="footer-text">
+    💙 These moments will last forever 💙
+</div>
+
+<!-- Modal for fullscreen view -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+    function showModal(src) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('modal').classList.remove('active');
+    }
+
+    // Prevent modal close when clicking on image
+    document.getElementById('modalImg').addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+</script>
+</body>
+</html>

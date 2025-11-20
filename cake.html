@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Avika</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #001f44, #00346d, #004c99);
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        padding: 40px 20px;
+        animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+/* ---------------- BEAUTIFUL FULL COLOUR CAKE ---------------- */
+.cake-area {
+    margin: 0 auto;
+    margin-top: 20px;
+    width: fit-content;
+    animation: rise 2s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes rise {
+    from { transform: translateY(80px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.cake {
+    width: 240px;
+    height: 200px;
+    position: relative;
+    margin: 0 auto;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0); }
+}
+
+/* Bottom Layer */
+.cake .layer1 {
+    width: 240px;
+    height: 80px;
+    background: linear-gradient(90deg, #ff9eb3, #ff6f91, #ff9eb3);
+    border-radius: 30px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Middle Layer */
+.cake .layer2 {
+    width: 200px;
+    height: 70px;
+    background: linear-gradient(90deg, #ffd699, #ffb84d, #ffd699);
+    border-radius: 28px;
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Top Layer */
+.cake .layer3 {
+    width: 160px;
+    height: 60px;
+    background: linear-gradient(90deg, #bfe9ff, #66cfff, #bfe9ff);
+    border-radius: 25px;
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Candle */
+.cake .candle {
+    width: 16px;
+    height: 60px;
+    background: linear-gradient(180deg, #fff3a3, #ffc94d);
+    position: absolute;
+    bottom: 165px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    box-shadow: 0 0 15px #ffd56b;
+}
+
+/* Flame */
+.flame {
+    width: 26px;
+    height: 33px;
+    background: radial-gradient(circle, #fff8c6 40%, #ff9000 75%);
+    border-radius: 50%;
+    position: absolute;
+    top: -38px;
+    left: -5px;
+    animation: flicker .25s infinite alternate;
+    box-shadow: 0 0 30px #ffad33;
+}
+
+@keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(1.25); }
+}
+
+    /* ---------------- QUALITY CARDS ---------------- */
+    .cards-row {
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 260px;
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(0, 80, 180, 0.45);
+        text-align: center;
+        animation: slideUp 1s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #d6eaff;
+        text-shadow: 0 0 15px #74b6ff;
+    }
+
+    .card p {
+        opacity: 0.9;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* ---------------- FINAL MESSAGE ---------------- */
+    .final-text {
+        margin-top: 50px;
+        font-size: 1.6rem;
+        color: #d9ebff;
+        text-shadow: 0 0 15px #7bbdff;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    /* ---------------- NEXT BUTTON ---------------- */
+    .next-btn {
+        margin-top: 30px;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(90deg, #66b3ff, #9cd3ff);
+        color: #002b5c;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(100,170,255,0.4);
+        transition: 0.3s;
+    }
+
+    .next-btn:hover {
+        transform: scale(1.1);
+        background: linear-gradient(90deg, #8cc9ff, #c7e4ff);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="cake-area">
+    <div class="cake">
+        <div class="layer1"></div>
+        <div class="layer2"></div>
+        <div class="layer3"></div>
+        <div class="candle"><div class="flame"></div></div>
+    </div>
+</div>
+
+
+    <h1>🎉 Happy Birthday, Avika Goel 🎉</h1>
+
+    <!-- CARDS IN A ROW -->
+    <div class="cards-row">
+
+        <div class="card" style="animation-delay: 0.2s;">
+            <h3>💙 Kind</h3>
+            <p>You always show love, warmth and softness to everyone around you.</p>
+        </div>
+
+        <div class="card" style="animation-delay: 0.4s;">
+            <h3>🌟 Beautiful Inside & Out</h3>
+            <p>Your beauty shines not just in looks, but in your heart and actions.</p>
+        </div>
+
+        <div class="card" style="animation-delay: 0.6s;">
+            <h3>🤍 Always Ready to Help</h3>
+            <p>You support people even without saying a word—your actions speak.</p>
+        </div>
+
+        <div class="card" style="animation-delay: 0.8s;">
+            <h3>✨ Truly Pure</h3>
+            <p>Your emotions, intentions, and heart are genuine and precious.</p>
+        </div>
+
+    </div>
+
+    <!-- FINAL MESSAGE -->
+    <div class="final-text">
+        ✨ Let's cherish some memories together ✨
+    </div>
+
+    <!-- NEXT BUTTON -->
+    <button class="next-btn" onclick="window.location.href='memories.html'">Next →</button>
+
+</div>
+
+</body>
+</html>
